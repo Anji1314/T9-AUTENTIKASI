@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Kategori {
+  id            Int     @id @default(autoincrement())
+  nama_kategori  String  @unique @db.VarChar(100)
+  deskripsi      String? @db.Text
+
+  wisata         Wisata[]
+
+  @@map("kategori")
+}
+
+model Wisata {
+  id              Int       @id @default(autoincrement())
+  nama            String    @unique @db.VarChar(150)
+  lokasi          String    @db.VarChar(255)
+  harga_tiket     Float
+  rating           Float     @default(0)
+  tanggal_dibuka   DateTime  @default(now())
+  aktif            Boolean   @default(true)
+  jumlah_ulasan    Int       @default(0)
+
+  kategori_id      Int
+  kategori         Kategori  @relation(fields: [kategori_id], references: [id])
+
+  ulasan           Ulasan[]
+
+  @@map("wisata")
+}
+
+model Ulasan {
+  id              Int       @id @default(autoincrement())
+  nama_pengulas    String    @db.VarChar(100)
+  komentar         String    @db.Text
+  rating           Float
+  tanggal_ulasan   DateTime  @default(now())
+
+  wisata_id        Int
+  wisata           Wisata    @relation(fields: [wisata_id], references: [id])
+
+  @@map("ulasan")
+}
