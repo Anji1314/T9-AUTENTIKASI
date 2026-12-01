@@ -15,14 +15,16 @@ import {
     validasiUlasan,
 } from '../validators/wisata.validator.js';
 
+import { butuhLogin } from '../middleware/auth.js';
+
 const router = Router();
 
 router.get('/', getWisata);
 router.get('/:id', getWisataById);
 router.get('/:id/ulasan', getUlasanWisata);
-router.post('/', validasiWisata, postWisata);
-router.post('/:id/ulasan', validasiUlasan, postUlasan);
-router.put('/:id', validasiUpdateWisata, putWisata);
-router.delete('/:id', deleteWisata);
+router.post('/', butuhLogin, validasiWisata, postWisata);
+router.post('/:id/ulasan', butuhLogin, validasiUlasan, postUlasan);
+router.put('/:id', butuhLogin, validasiUpdateWisata, putWisata);
+router.delete('/:id', butuhLogin, deleteWisata);
 
 export default router;

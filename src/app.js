@@ -1,8 +1,10 @@
 import express from 'express';
 import { logger } from './middleware/logger.js';
+import wisataRouter from './routes/wisata.routes.js';
+import authRoutes from './routes/auth.routes.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
-import wisataRouter from './routes/wisata.routes.js';
+
 
 const app = express();
 
@@ -20,6 +22,7 @@ app.get('/', (req, res) => {
 
 // Router
 app.use('/wisata', wisataRouter);
+app.use('/auth', authRoutes);
 
 // 404
 app.use(notFound);

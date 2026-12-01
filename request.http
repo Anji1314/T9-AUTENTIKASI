@@ -1,0 +1,123 @@
+### REGISTER
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+    "email": "anjisohib@gmail.com",
+    "password": "anji1314"
+}
+
+### LOGIN
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email": "anjisohib@gmail.com",
+    "password": "anji1314"
+}
+
+### GET SEMUA WISATA (PUBLIK)
+GET http://localhost:3000/wisata
+
+### GET DETAIL WISATA (PUBLIK)
+GET http://localhost:3000/wisata/1
+
+### GET SAYA (DENGAN TOKEN)
+GET http://localhost:3000/auth/saya
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzk2MDkwOTk4LCJleHAiOjE3OTYwOTgxOTh9.abCVMr520nOz_-P_h-uwtmoIhgztxkztjYnU6r0VwCE
+
+### POST WISATA TANPA TOKEN (401)
+POST http://localhost:3000/wisata
+Content-Type: application/json
+
+{
+    "nama": "Pantai Uji HTTP",
+    "lokasi": "Lombok Timur",
+    "harga_tiket": 10000,
+    "rating": 4.5,
+    "kategori_id": 1
+}
+
+### POST WISATA DENGAN TOKEN (201)
+POST http://localhost:3000/wisata
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzk2MDkwOTk4LCJleHAiOjE3OTYwOTgxOTh9.abCVMr520nOz_-P_h-uwtmoIhgztxkztjYnU6r0VwCE
+
+
+{
+  "nama": "Bukit Merese",
+  "lokasi": "Kuta, Lombok Tengah",
+  "harga_tiket": 10000,
+  "rating": 4.8,
+  "tanggal_dibuka": "2020-01-01T00:00:00.000Z",
+  "aktif": true,
+  "kategori_id": 3
+}
+
+
+### GET SAYA DENGAN TOKEN PALSU (401)
+GET http://localhost:3000/auth/saya
+Authorization: Bearer token-palsu-123
+
+### PUT WISATA TANPA TOKEN (401)
+PUT http://localhost:3000/wisata/1
+Content-Type: application/json
+
+{
+  "nama": "Bukit Merese",
+  "lokasi": "Kuta, Lombok Tengah",
+  "harga_tiket": 10000,
+  "rating": 4.8,
+  "tanggal_dibuka": "2020-01-01T00:00:00.000Z",
+  "aktif": true,
+  "kategori_id": 3
+}
+
+
+### PUT WISATA DENGAN TOKEN
+PUT http://localhost:3000/wisata/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzk2MDkwOTk4LCJleHAiOjE3OTYwOTgxOTh9.abCVMr520nOz_-P_h-uwtmoIhgztxkztjYnU6r0VwCE
+
+{
+  "nama": "Bukit Merese",
+  "lokasi": "Kuta, Lombok Tengah",
+  "harga_tiket": 10000,
+  "rating": 4.8,
+  "tanggal_dibuka": "2020-01-01T00:00:00.000Z",
+  "aktif": true,
+  "kategori_id": 3
+}
+
+
+### DELETE WISATA TANPA TOKEN
+DELETE http://localhost:3000/wisata/1
+
+### DELETE WISATA DENGAN TOKEN
+DELETE http://localhost:3000/wisata/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzk2MDkwOTk4LCJleHAiOjE3OTYwOTgxOTh9.abCVMr520nOz_-P_h-uwtmoIhgztxkztjYnU6r0VwCE
+
+### POST ULASAN TANPA TOKEN
+POST http://localhost:3000/wisata/1/ulasan
+Content-Type: application/json
+
+{
+    "nama_pengulas": "Anji",
+    "isi_ulasan": "Tempat wisata yang bagus",
+    "rating": 5
+}
+
+### POST ULASAN DENGAN TOKEN
+POST http://localhost:3000/wisata/1/ulasan
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzk2MDkwOTk4LCJleHAiOjE3OTYwOTgxOTh9.abCVMr520nOz_-P_h-uwtmoIhgztxkztjYnU6r0VwCE
+
+{
+    "nama_pengulas": "Anji",
+    "isi_ulasan": "Tempat wisata yang bagus",
+    "rating": 5
+}
+
+### TOKEN PALSU
+GET http://localhost:3000/auth/saya
+Authorization: Bearer token-palsu-123
